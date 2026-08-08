@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="page-header">
+    <h1>{{ isEditMode ? 'Edit Book' : 'Add Book' }}</h1>
+  </div>
+
+  <div class="alert-error" *ngIf="serverError">{{ serverError }}</div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="title">Title *</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        [class.invalid]="(f['title'].invalid && f['title'].touched) || fieldHasServerError('title')">
+      <div class="error-text" *ngIf="f['title'].invalid && f['title'].touched">
+        <span *ngIf="f['title'].errors?.['required']">Title is required.</span>
+        <span *ngIf="f['title'].errors?.['maxlength']">Title cannot exceed 200 characters.</span>
+      </div>
+      <div class="error-text" *ngIf="fieldHasServerError('title')">{{ serverErrorFor('title') }}</div>
+    </div>
+
+    <div class="form-group">
+      <label for="author">Author</label>
+      <input id="author" type="text" formControlName="author">
+    </div>
+
+    <div class="form-group">
+      <label for="isbn">ISBN *</label>
+      <input
+        id="isbn"
+        type="text"
+        formControlName="isbn"
+        [class.invalid]="(f['isbn'].invalid && f['isbn'].touched) || fieldHasServerError('isbn')">
+      <div class="error-text" *ngIf="f['isbn'].invalid && f['isbn'].touched">
+        <span *ngIf="f['isbn'].errors?.['required']">ISBN is required.</span>
+        <span *ngIf="f['isbn'].errors?.['maxlength']">ISBN cannot exceed 20 characters.</span>
+      </div>
+      <div class="error-text" *ngIf="fieldHasServerError('isbn')">{{ serverErrorFor('isbn') }}</div>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Category</label>
+      <input id="category" type="text" formControlName="category">
+    </div>
+
+    <div class="form-group">
+      <label for="availableCopies">Available Copies *</label>
+      <input
+        id="availableCopies"
+        type="number"
+        formControlName="availableCopies"
+        [class.invalid]="(f['availableCopies'].invalid && f['availableCopies'].touched) || fieldHasServerError('availableCopies')">
+      <div class="error-text" *ngIf="f['availableCopies'].invalid && f['availableCopies'].touched">
+        <span *ngIf="f['availableCopies'].errors?.['required']">Available copies is required.</span>
+        <span *ngIf="f['availableCopies'].errors?.['min']">Available copies cannot be negative.</span>
+      </div>
+      <div class="error-text" *ngIf="fieldHasServerError('availableCopies')">{{ serverErrorFor('availableCopies') }}</div>
+    </div>
+
+    <button type="submit" class="btn-primary" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Save' }}
+    </button>
+    <button type="button" class="btn-secondary" (click)="cancel()" style="margin-left: 8px;">Cancel</button>
+  </form>
+</div>

@@ -1,0 +1,40 @@
+<div class="container">
+  <div class="page-header">
+    <h1>Books</h1>
+    <button class="btn-primary" (click)="addBook()">+ Add Book</button>
+  </div>
+
+  <div class="alert-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <p *ngIf="loading">Loading books...</p>
+
+  <table *ngIf="!loading && books.length > 0">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>ISBN</th>
+        <th>Category</th>
+        <th>Available Copies</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let book of books">
+        <td>{{ book.title }}</td>
+        <td>{{ book.author || '-' }}</td>
+        <td>{{ book.isbn }}</td>
+        <td>{{ book.category || '-' }}</td>
+        <td>{{ book.availableCopies }}</td>
+        <td>
+       <div class="actions">
+  <button class="btn-secondary" (click)="editBook(book.id)">Edit</button>
+  <button class="btn-danger" (click)="deleteBook(book)">Delete</button>
+</div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && books.length === 0 && !errorMessage">No books yet. Click "Add Book" to create one.</p>
+</div>
